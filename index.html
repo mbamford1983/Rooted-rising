@@ -134,7 +134,8 @@ nav button{background:none;border:0;color:#7d887c;display:flex;flex-direction:co
  </div>
  <div class="card">
   <h3 style="font:500 19px Georgia,serif;margin:0 0 5px">Connection setup</h3>
-  <p class="note">Enter the separate access key you create in Netlify. Your Apple ID and app-specific password belong only in Netlify’s private environment variables, never here.</p>
+  <p class="note">Enter your Cloudflare Worker URL and the private Rooted &amp; Rising access key. Your Apple ID and app-specific password belong only in Cloudflare secrets, never here.</p>
+  <input id="calendarWorkerUrl" type="url" autocomplete="url" placeholder="Cloudflare Worker URL (https://…workers.dev)">
   <input id="calendarAccessKey" type="password" autocomplete="off" placeholder="Rooted & Rising access key">
   <div class="row" style="margin-top:9px"><button class="primary" id="saveCalendarKey">Save key on this device</button><button class="ghost" id="clearCalendarKey">Disconnect</button></div>
   <p class="note" id="calendarStatus">Not connected.</p>
@@ -229,16 +230,21 @@ $('#addFood').addEventListener('click',()=>{
 });
 
 const calKeyName='rr_calendar_access_key';
+const calUrlName='rr_calendar_worker_url';
 function calendarKey(){return sessionStorage.getItem(calKeyName)||''}
+function calendarWorkerUrl(){return (localStorage.getItem(calUrlName)||'').replace(/\/$/,'')}
+$('#calendarWorkerUrl').value=localStorage.getItem(calUrlName)||'';
+$('#calendarWorkerUrl').addEventListener('change',()=>localStorage.setItem(calUrlName,$('#calendarWorkerUrl').value.trim().replace(/\/$/,''))); 
 function calHeaders(){return {'Authorization':'Bearer '+calendarKey()}}
 async function calRequest(path,opts={}){
- const res=await fetch('/.netlify/functions/'+path,{...opts,headers:{...calHeaders(),...(opts.headers||{})}});
+ const base=calendarWorkerUrl();if(!base)throw new Error('Enter your Cloudflare Worker URL first.');
+ const res=await fetch(base+'/'+path,{...opts,headers:{...calHeaders(),...(opts.headers||{})}});
  const data=await res.json().catch(()=>({error:'Unexpected response from calendar service.'}));
  if(!res.ok)throw new Error(data.error||'Calendar request failed.');
  return data;
 }
 $('#saveCalendarKey').addEventListener('click',()=>{let k=$('#calendarAccessKey').value.trim();if(!k){$('#calendarStatus').textContent='Paste the access key from your private setup.';return}sessionStorage.setItem(calKeyName,k);$('#calendarAccessKey').value='';$('#calendarStatus').textContent='Access key saved for this browser session. Load calendars to test the connection.'});
-$('#clearCalendarKey').addEventListener('click',()=>{sessionStorage.removeItem(calKeyName);$('#calendarSelect').innerHTML='<option value="">Connect and load calendars first</option>';$('#calendarEvents').innerHTML='<div class="empty">Disconnected.</div>';$('#calendarStatus').textContent='Disconnected on this device.'});
+$('#clearCalendarKey').addEventListener('click',()=>{sessionStorage.removeItem(calKeyName);localStorage.removeItem(calUrlName);$('#calendarWorkerUrl').value='';$('#calendarSelect').innerHTML='<option value="">Connect and load calendars first</option>';$('#calendarEvents').innerHTML='<div class="empty">Disconnected.</div>';$('#calendarStatus').textContent='Disconnected on this device.'});
 $('#loadCalendars').addEventListener('click',async()=>{try{if(!calendarKey())throw new Error('Save your access key first.');$('#calendarStatus').textContent='Connecting securely…';let data=await calRequest('icloud-calendars');let sel=$('#calendarSelect');sel.innerHTML='';data.calendars.forEach(c=>{let o=document.createElement('option');o.value=c.url;o.textContent=c.name;sel.append(o)});$('#calendarStatus').textContent=data.calendars.length+' calendar(s) found.';if(!data.calendars.length)sel.innerHTML='<option value="">No calendars found</option>'}catch(e){$('#calendarStatus').textContent=e.message}});
 const isoDay=(d)=>{let x=new Date(d);return x.toLocaleDateString('en-CA')};
 let nowCal=new Date();let laterCal=new Date();laterCal.setDate(laterCal.getDate()+14);
