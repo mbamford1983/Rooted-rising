@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#203b30">
+<meta name="description" content="A gentle home base for goals, routines, plants, movement, and mindful money habits.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Rooted & Rising</title>
+<style>
+:root{--forest:#203b30;--forest2:#315341;--sage:#a8b69c;--cream:#f5f0e5;--paper:#fffdf7;--ink:#26352d;--muted:#758174;--clay:#b9785b;--line:#e5dfd1;--gold:#d2b46e;--shadow:0 10px 30px #1b302015}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,sans-serif;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+header{background:var(--forest);color:#fff;padding:22px 20px 24px;border-radius:0 0 26px 26px}
+.topline{display:flex;justify-content:space-between;align-items:center}.eyebrow{text-transform:uppercase;letter-spacing:.17em;font-size:10px;color:#c7d2c2;font-weight:700}
+h1{font-family:Georgia,serif;font-size:32px;font-weight:500;margin:7px 0 4px;letter-spacing:-.03em}.sub{font-size:13px;color:#d6dfd4;margin:0}.date{font-size:12px;color:#d6dfd4}
+main{max-width:720px;margin:0 auto;padding:18px 16px 28px}.screen{display:none}.screen.active{display:block}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:6px 2px 12px}.section-head h2{font:500 22px Georgia,serif;margin:0}.small{font-size:12px;color:var(--muted)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+.hero-card{background:linear-gradient(135deg,#e5eadf,#f7f1e6);border:1px solid #d9dfd2}
+.hero-card h3{font:500 21px Georgia,serif;margin:3px 0 7px}.hero-card p{font-size:13px;color:#536454;line-height:1.5;margin:0}
+.progress-row{display:flex;justify-content:space-between;align-items:center;margin:15px 0 7px;font-size:12px;font-weight:650}
+.track{height:8px;background:#d9dfd2;border-radius:10px;overflow:hidden}.fill{height:100%;background:var(--forest2);border-radius:10px;width:0;transition:width .2s}
+.checklist{display:grid;gap:0}.check{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.check:last-child{border:0}
+input[type=checkbox]{appearance:none;width:21px;height:21px;border:1.5px solid #9ba996;border-radius:7px;margin:0;flex:none;background:white;display:grid;place-items:center}
+input[type=checkbox]:checked{background:var(--forest2);border-color:var(--forest2)}input[type=checkbox]:checked:after{content:"✓";color:white;font-size:14px}
+.check.done span{text-decoration:line-through;color:#8b9588}
+.pill{font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:#e8eee4;color:var(--forest2);padding:5px 8px;border-radius:20px;font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px}.stat b{font:500 25px Georgia,serif;display:block}.stat span{font-size:11px;color:var(--muted)}
+button{font:inherit;cursor:pointer}.primary{background:var(--forest);color:white;border:0;border-radius:12px;padding:11px 15px;font-weight:650}.secondary{background:#e8eee4;color:var(--forest);border:0;border-radius:12px;padding:10px 13px;font-weight:650}.ghost{border:1px solid var(--line);background:transparent;color:var(--forest);border-radius:10px;padding:8px 11px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.routine{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:10px}.routine:last-child{border:0}.routine strong{font-size:14px}.routine small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.goal{padding:13px 0;border-bottom:1px solid var(--line)}.goal:last-child{border:0}.goal strong{font-size:14px}.goal p{font-size:12px;color:var(--muted);margin:4px 0 0;line-height:1.45}
+.plant-form{display:flex;gap:8px;margin-top:12px}.plant-form input{min-width:0;flex:1}
+input[type=text],input[type=date],textarea{font:inherit;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px;color:var(--ink);width:100%;min-width:0}
+.plant-item{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}.plant-item:last-child{border:0}
+.note{font-size:11px;color:var(--muted);line-height:1.5}
+.calendar-list{display:grid;gap:8px;margin-top:12px}.calendar-event{padding:11px 0;border-bottom:1px solid var(--line)}.calendar-event:last-child{border:0}.calendar-event strong{font-size:13px}.calendar-event small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.food-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.food-metric{background:#f1f3eb;border-radius:14px;padding:13px}.food-metric b{font:500 24px Georgia,serif;display:block}.food-metric span{font-size:11px;color:var(--muted)}.food-form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.food-form input:first-child{grid-column:1/-1}.food-entry{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.food-entry:last-child{border:0}.food-entry strong{font-size:13px}.food-entry small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.food-entry .food-right{text-align:right;white-space:nowrap;font-size:12px}.empty{font-size:13px;color:var(--muted);padding:12px 0}
+nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#fffdf7f2;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 5px calc(8px + env(safe-area-inset-bottom))}
+nav button{background:none;border:0;color:#7d887c;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;min-width:54px;padding:4px}nav button .ico{font-size:19px;line-height:1.2}nav button.active{color:var(--forest);font-weight:750}
+.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:var(--forest);color:white;border-radius:20px;padding:10px 15px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
+@media(min-width:650px){main{padding-top:24px}.grid2{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="topline"><div class="eyebrow">Your little life headquarters</div><div class="date" id="today"></div></div>
+ <h1>Rooted & Rising</h1><p class="sub">A softer place to grow, one day at a time. 🌿</p>
+</header>
+<main>
+<section class="screen active" id="home">
+ <div class="card hero-card"><span class="pill">Today’s gentle focus</span><h3>Small things count.</h3><p>You do not have to overhaul your whole life today. Keep a promise to yourself, make one corner calmer, and let consistency do its quiet work.</p>
+  <div class="progress-row"><span>Daily check-in</span><span id="progressText">0 of 6</span></div><div class="track"><div class="fill" id="progressFill"></div></div>
+ </div>
+ <div class="section-head"><h2>Daily anchors</h2><span class="small">Tap as you go</span></div>
+ <div class="card"><div class="checklist" id="dailyChecks"></div></div>
+ <div class="grid2">
+  <div class="stat"><b id="movementCount">0</b><span>movement days this week</span></div>
+  <div class="stat"><b id="plantCount">0</b><span>plants in your collection</span></div>
+  <div class="stat"><b id="streakCount">0</b><span>daily check-ins this week</span></div>
+  <div class="stat"><b id="weekPlant">0</b><span>new plants logged this month</span></div>
+ </div>
+ <div class="card"><div class="section-head"><h2>Today’s rhythm</h2><span class="small">A guide, not a rulebook</span></div><div class="routine"><div><strong>9:00 AM · Mindset</strong><small>One thought or tiny challenge for the day</small></div><span>☀️</span></div><div class="routine"><div><strong>Any time · Move</strong><small>Walk, gym, stretch, or a few laps at work</small></div><span>👟</span></div><div class="routine"><div><strong>8:00 PM · Reset</strong><small>Ten-minute tidy and kitchen reset</small></div><span>🕯️</span></div><div class="routine"><div><strong>9:30 PM · Bed</strong><small>Give tomorrow-you a little kindness</small></div><span>🌙</span></div></div>
+</section>
+<section class="screen" id="goals">
+ <div class="section-head"><h2>Your 2027 pillars</h2><span class="small">Progress over perfection</span></div>
+ <div class="card">
+  <div class="goal"><strong>💰 Financial freedom</strong><p>Build security, spend with intention, and make your money work for your real priorities.</p></div>
+  <div class="goal"><strong>💪 A stronger body</strong><p>Move every day in a way that fits your energy. Build strength and confidence without turning it into punishment.</p></div>
+  <div class="goal"><strong>🏡 A peaceful home</strong><p>Declutter one room at a time. Small resets make the house feel lighter.</p></div>
+  <div class="goal"><strong>🌱 A growing plant collection</strong><p>One plant per paycheck. Learn each plant’s needs and make room for the collection to grow.</p></div>
+  <div class="goal"><strong>🧴 Taking care of me</strong><p>Protect time for the everything shower, skincare, and a weekly reset on your last day off.</p></div>
+ </div>
+ <div class="section-head"><h2>Your money rules</h2></div>
+ <div class="card"><div class="checklist"><label class="check"><input type="checkbox" data-persist="money1"><span>Buy one plant per paycheck, on purpose.</span></label><label class="check"><input type="checkbox" data-persist="money2"><span>Skip clothes unless I genuinely need them.</span></label><label class="check"><input type="checkbox" data-persist="money3"><span>Replace everyday items only when they’re out.</span></label></div><p class="note">These are reminders, not a scorecard. Reset them whenever you like.</p></div>
+ <div class="card"><h3 style="font:500 19px Georgia,serif;margin:0 0 8px">Milestones</h3><div class="checklist"><label class="check"><input type="checkbox" data-persist="milestone1"><span>Reactivate gym membership after payday.</span></label><label class="check"><input type="checkbox" data-persist="milestone2"><span>Make the weekly self-care reset a regular ritual.</span></label></div></div>
+</section>
+<section class="screen" id="routines">
+ <div class="section-head"><h2>Routines that hold you</h2><span class="small">Flexible around shift work</span></div>
+ <div class="card"><span class="pill">Evening wind-down</span><div class="routine"><div><strong>8:00 PM · House reset</strong><small>Ten minutes: tidy and kitchen reset</small></div><span>🧺</span></div><div class="routine"><div><strong>8:20 PM · Shower</strong><small>Body care and pajamas; hair wash on everything-shower nights</small></div><span>🚿</span></div><div class="routine"><div><strong>8:40 PM · Care</strong><small>Skincare, brush and floss, nighttime meds</small></div><span>🪞</span></div><div class="routine"><div><strong>9:00 PM · Prep</strong><small>Clothes, work or gym bag, schedule and alarms</small></div><span>🎒</span></div><div class="routine"><div><strong>9:20 PM · Quiet time</strong><small>Wind down and aim for bed at 9:30</small></div><span>🌙</span></div></div>
+ <div class="card"><span class="pill">Days off</span><h3 style="font:500 20px Georgia,serif;margin:9px 0 5px">One room, one hour</h3><p class="note">Your 11:30 AM to 12:30 PM declutter block. Rotate through Margie’s room, Sam’s room, living room, kitchen, bathroom, and cat litter + plant area. Keep the order flexible.</p></div>
+ <div class="card"><span class="pill">Last day off</span><h3 style="font:500 20px Georgia,serif;margin:9px 0 5px">The weekly reset</h3><p class="note">7:30 PM · One hour for the everything shower, face mask, teeth whitening, shaving, and any other little maintenance that helps you feel ready for the next stretch. Start early enough for your hair to dry.</p></div>
+</section>
+<section class="screen" id="plants">
+ <div class="section-head"><h2>Plant corner</h2><span class="small">Grow your little jungle</span></div>
+ <div class="card hero-card"><h3>One plant per paycheck 🌿</h3><p>Choose slowly, learn what you bring home, and let the collection become a living record of your year.</p></div>
+ <div class="card"><h3 style="font:500 19px Georgia,serif;margin:0 0 4px">Add a plant</h3><p class="note">Keep a simple list of your growing collection.</p><div class="plant-form"><input id="plantName" type="text" placeholder="Plant name (e.g. Monstera)"><button class="primary" id="addPlant">Add</button></div><div id="plantList"></div></div>
+ <div class="card"><h3 style="font:500 19px Georgia,serif;margin:0 0 6px">Plant-care nudge</h3><p class="note">Check the soil and light before watering. A calendar is a reminder to look, not an order to water.</p></div>
+</section>
+
+<section class="screen" id="food">
+ <div class="section-head"><h2>Calorie corner</h2><span class="small">Fuel, not judgment</span></div>
+ <div class="card hero-card">
+  <span class="pill">Daily targets</span>
+  <div class="food-metrics">
+   <div class="food-metric"><b>1,300</b><span>calories per day</span></div>
+   <div class="food-metric"><b>120 g</b><span>protein per day</span></div>
+  </div>
+  <p>Log what you eat as you go. The numbers are here to help you notice patterns, not to make a hard day feel like a failure.</p>
+ </div>
+ <div class="card">
+  <div class="section-head"><h2>Daily totals</h2><span class="small">Choose a date to review</span></div>
+  <input id="foodDate" type="date" aria-label="Food log date">
+  <div class="food-metrics">
+   <div class="food-metric"><b id="calTotal">0</b><span>calories logged</span></div>
+   <div class="food-metric"><b id="proteinTotal">0 g</b><span>protein logged</span></div>
+  </div>
+  <div class="progress-row"><span>Calories</span><span id="calRemain">1,300 remaining</span></div><div class="track"><div class="fill" id="calFill"></div></div>
+  <div class="progress-row"><span>Protein</span><span id="proteinRemain">120 g to goal</span></div><div class="track"><div class="fill" id="proteinFill"></div></div>
+ </div>
+ <div class="card">
+  <h3 style="font:500 19px Georgia,serif;margin:0 0 4px">Add food</h3>
+  <p class="note">Enter the calories and protein for the portion you ate. You can add meals, snacks, or individual ingredients.</p>
+  <div class="food-form">
+   <input id="foodName" type="text" placeholder="Food or meal">
+   <input id="foodCalories" type="number" min="0" step="1" inputmode="numeric" placeholder="Calories">
+   <input id="foodProtein" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Protein (g)">
+   <button class="primary" id="addFood" style="grid-column:1/-1">Add to food log</button>
+  </div>
+ </div>
+ <div class="card">
+  <div class="section-head"><h2>Food log</h2><span class="small" id="foodLogLabel"></span></div>
+  <div id="foodEntries" class="empty">Nothing logged for this date yet.</div>
+ </div>
+ <p class="note">Calorie and protein counts are estimates unless taken from the exact product label or a reliable nutrition source. Your targets are personal tracking goals, not a medical prescription. If you feel weak, dizzy, unusually fatigued, or persistently hungry, reassess the target with your dietitian or prescriber rather than pushing through.</p>
+</section>
+
+
+<section class="screen" id="calendar">
+ <div class="section-head"><h2>Apple Calendar</h2><span class="small">iCloud connection</span></div>
+ <div class="card hero-card">
+  <span class="pill">Secure connection</span>
+  <h3>Bring your schedule together.</h3>
+  <p>Connect your iCloud calendar to view existing events here and send selected Rooted & Rising plans back to Apple Calendar.</p>
+ </div>
+ <div class="card">
+  <h3 style="font:500 19px Georgia,serif;margin:0 0 5px">Connection setup</h3>
+  <p class="note">Enter the separate access key you create in Netlify. Your Apple ID and app-specific password belong only in Netlify’s private environment variables, never here.</p>
+  <input id="calendarAccessKey" type="password" autocomplete="off" placeholder="Rooted & Rising access key">
+  <div class="row" style="margin-top:9px"><button class="primary" id="saveCalendarKey">Save key on this device</button><button class="ghost" id="clearCalendarKey">Disconnect</button></div>
+  <p class="note" id="calendarStatus">Not connected.</p>
+ </div>
+ <div class="card">
+  <div class="section-head"><h2>Your calendars</h2><button class="secondary" id="loadCalendars">Load calendars</button></div>
+  <select id="calendarSelect" block><option value="">Connect and load calendars first</option></select>
+  <div class="row" style="margin-top:10px"><input type="date" id="calendarStart" aria-label="Calendar start date"><input type="date" id="calendarEnd" aria-label="Calendar end date"></div>
+  <button class="primary" id="loadEvents" style="margin-top:10px;width:100%">Show events</button>
+  <div id="calendarEvents" class="calendar-list"><div class="empty">Your calendar events will appear here.</div></div>
+ </div>
+ <div class="card">
+  <h3 style="font:500 19px Georgia,serif;margin:0 0 5px">Add an event to Apple Calendar</h3>
+  <p class="note">For example, add a gym session, a decluttering block, or your weekly self-care reset.</p>
+  <input id="newEventTitle" type="text" placeholder="Event title">
+  <div class="row" style="margin-top:8px"><input id="newEventStart" type="datetime-local" aria-label="Event start"><input id="newEventEnd" type="datetime-local" aria-label="Event end"></div>
+  <button class="primary" id="createCalendarEvent" style="margin-top:10px;width:100%">Add to Apple Calendar</button>
+  <p class="note" id="createEventStatus"></p>
+ </div>
+ <p class="note">This first calendar connection supports reading events and creating new events. Changes or deletions made in Apple Calendar are visible when you refresh, but edits and deletions are not yet mirrored back into the app. Calendar access is not live push sync; refresh to fetch updates.</p>
+</section>
+
+<section class="screen" id="review">
+ <div class="section-head"><h2>Weekly reflection</h2><span class="small">No grades here</span></div>
+ <div class="card"><h3 style="font:500 20px Georgia,serif;margin:0 0 6px">What went well?</h3><textarea id="wentWell" rows="3" placeholder="A win, even a tiny one…"></textarea><h3 style="font:500 20px Georgia,serif;margin:16px 0 6px">What needs a little attention?</h3><textarea id="attention" rows="3" placeholder="One thing I can make easier…"></textarea><h3 style="font:500 20px Georgia,serif;margin:16px 0 6px">What am I focusing on next week?</h3><textarea id="nextWeek" rows="3" placeholder="Keep it small and realistic…"></textarea><div class="row" style="margin-top:12px"><button class="primary" id="saveReview">Save reflection</button><span class="note" id="saveStatus"></span></div></div>
+ <div class="card"><h3 style="font:500 19px Georgia,serif;margin:0 0 7px">A note to future you</h3><p class="note">You are building a life, not racing a clock. If a shift week gets messy, the next small step still counts.</p></div>
+</section>
+</main>
+<nav aria-label="Main navigation">
+ <button class="active" data-tab="home"><span class="ico">⌂</span>Today</button>
+ <button data-tab="goals"><span class="ico">✧</span>Goals</button>
+ <button data-tab="routines"><span class="ico">◷</span>Routines</button>
+ <button data-tab="plants"><span class="ico">♧</span>Plants</button>
+ <button data-tab="food"><span class="ico">◉</span>Food</button>
+ <button data-tab="calendar"><span class="ico">▦</span>Calendar</button>
+ <button data-tab="review"><span class="ico">☾</span>Review</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const todayKey=()=>new Date().toLocaleDateString('en-CA');
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('rr_'+k))??d}catch{return d}};
+const save=(k,v)=>localStorage.setItem('rr_'+k,JSON.stringify(v));
+const day=todayKey();
+$('#today').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+const items=[['movement','Move my body in some way'],['clothes','Avoid unnecessary clothing purchases'],['replace','Replace only what is actually out'],['home','Do one small home-care task'],['self','Take a little time for myself'],['plant','Check in with my plants']];
+let daily=load('daily_'+day,{});
+function renderChecks(){ $('#dailyChecks').innerHTML=''; items.forEach(([id,label])=>{let l=document.createElement('label');l.className='check'+(daily[id]?' done':'');let i=document.createElement('input');i.type='checkbox';i.checked=!!daily[id];i.addEventListener('change',()=>{daily[id]=i.checked;save('daily_'+day,daily);renderChecks();updateStats()});let s=document.createElement('span');s.textContent=label;l.append(i,s);$('#dailyChecks').append(l)});let n=items.filter(x=>daily[x[0]]).length;$('#progressText').textContent=n+' of 6';$('#progressFill').style.width=(n/6*100)+'%'}
+function weekDates(){let now=new Date(),d=now.getDay(),m=new Date(now);m.setDate(now.getDate()-(d+6)%7);return Array.from({length:7},(_,i)=>{let x=new Date(m);x.setDate(m.getDate()+i);return x.toLocaleDateString('en-CA')})}
+function updateStats(){let dates=weekDates();let moves=dates.filter(d=>load('daily_'+d,{})?.movement).length;let checks=dates.filter(d=>Object.values(load('daily_'+d,{})).some(Boolean)).length;let plants=load('plants',[]);let month=new Date().toLocaleDateString('en-CA').slice(0,7);$('#movementCount').textContent=moves;$('#plantCount').textContent=plants.length;$('#streakCount').textContent=checks;$('#weekPlant').textContent=plants.filter(p=>p.date.startsWith(month)).length}
+function renderPlants(){let list=load('plants',[]);$('#plantList').innerHTML=list.length?'':'<div class="empty">Your plant list is waiting for its first leafy resident.</div>';list.forEach((p,idx)=>{let d=document.createElement('div');d.className='plant-item';let s=document.createElement('span');s.textContent='🌱 '+p.name+' · '+new Date(p.date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});let b=document.createElement('button');b.className='ghost';b.textContent='Remove';b.addEventListener('click',()=>{let a=load('plants',[]);a.splice(idx,1);save('plants',a);renderPlants();updateStats()});d.append(s,b);$('#plantList').append(d)})}
+$('#addPlant').addEventListener('click',()=>{let name=$('#plantName').value.trim();if(!name)return;let a=load('plants',[]);a.push({name,date:day});save('plants',a);$('#plantName').value='';renderPlants();updateStats();toast('Plant added to your collection 🌿')});
+$$('nav button').forEach(b=>b.addEventListener('click',()=>{$$('nav button').forEach(x=>x.classList.toggle('active',x===b));$$('.screen').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));window.scrollTo({top:0,behavior:'smooth'})}));
+$$('[data-persist]').forEach(i=>{i.checked=!!load(i.dataset.persist,false);i.addEventListener('change',()=>save(i.dataset.persist,i.checked))});
+['wentWell','attention','nextWeek'].forEach(id=>$('#'+id).value=load('review_'+id,''));
+$('#saveReview').addEventListener('click',()=>{['wentWell','attention','nextWeek'].forEach(id=>save('review_'+id,$('#'+id).value));$('#saveStatus').textContent='Saved on this device.';});
+function toast(msg){let t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+renderChecks();renderPlants();updateStats();renderFood();
+const CAL_GOAL=1300, PROTEIN_GOAL=120;
+let selectedFoodDate=day;
+$('#foodDate').value=day;
+let foodLogs=load('foodLogs',{});
+function getFoodEntries(date){return foodLogs[date]||[]}
+function renderFood(){
+ selectedFoodDate=$('#foodDate').value||day;
+ let entries=getFoodEntries(selectedFoodDate);
+ let calories=entries.reduce((sum,x)=>sum+x.calories,0);
+ let protein=entries.reduce((sum,x)=>sum+x.protein,0);
+ $('#calTotal').textContent=calories.toLocaleString();
+ $('#proteinTotal').textContent=protein.toFixed(1).replace(/\.0$/,'')+' g';
+ $('#calRemain').textContent=calories<=CAL_GOAL?(CAL_GOAL-calories).toLocaleString()+' remaining':(calories-CAL_GOAL).toLocaleString()+' over goal';
+ $('#proteinRemain').textContent=protein>=PROTEIN_GOAL?(protein-PROTEIN_GOAL).toFixed(1).replace(/\.0$/,'')+' g over goal':(PROTEIN_GOAL-protein).toFixed(1).replace(/\.0$/,'')+' g to goal';
+ $('#calFill').style.width=Math.min(100,calories/CAL_GOAL*100)+'%';
+ $('#proteinFill').style.width=Math.min(100,protein/PROTEIN_GOAL*100)+'%';
+ $('#foodLogLabel').textContent=selectedFoodDate===day?'Today':selectedFoodDate;
+ let wrap=$('#foodEntries');wrap.innerHTML='';
+ if(!entries.length){wrap.className='empty';wrap.textContent='Nothing logged for this date yet.';return}
+ wrap.className='';
+ entries.forEach((entry,index)=>{
+  let row=document.createElement('div');row.className='food-entry';
+  let left=document.createElement('div');let strong=document.createElement('strong');strong.textContent=entry.name;let small=document.createElement('small');small.textContent=entry.protein+' g protein';left.append(strong,small);
+  let right=document.createElement('div');right.className='food-right';let val=document.createElement('div');val.textContent=entry.calories+' cal';let del=document.createElement('button');del.className='ghost';del.style.marginTop='4px';del.textContent='Remove';del.addEventListener('click',()=>{foodLogs[selectedFoodDate].splice(index,1);save('foodLogs',foodLogs);renderFood()});right.append(val,del);row.append(left,right);wrap.append(row);
+ });
+}
+$('#foodDate').addEventListener('change',renderFood);
+$('#addFood').addEventListener('click',()=>{
+ let name=$('#foodName').value.trim(),cal=Number($('#foodCalories').value),protein=Number($('#foodProtein').value);
+ if(!name||$('#foodCalories').value===''||$('#foodProtein').value===''||!Number.isFinite(cal)||!Number.isFinite(protein)||cal<0||protein<0){toast('Add a food name and valid nutrition amounts');return}
+ foodLogs[selectedFoodDate]=getFoodEntries(selectedFoodDate);
+ foodLogs[selectedFoodDate].push({name,calories:Math.round(cal),protein:Math.round(protein*10)/10});
+ save('foodLogs',foodLogs);$('#foodName').value='';$('#foodCalories').value='';$('#foodProtein').value='';renderFood();toast('Added to your food log 🥑');
+});
+
+const calKeyName='rr_calendar_access_key';
+function calendarKey(){return sessionStorage.getItem(calKeyName)||''}
+function calHeaders(){return {'Authorization':'Bearer '+calendarKey()}}
+async function calRequest(path,opts={}){
+ const res=await fetch('/.netlify/functions/'+path,{...opts,headers:{...calHeaders(),...(opts.headers||{})}});
+ const data=await res.json().catch(()=>({error:'Unexpected response from calendar service.'}));
+ if(!res.ok)throw new Error(data.error||'Calendar request failed.');
+ return data;
+}
+$('#saveCalendarKey').addEventListener('click',()=>{let k=$('#calendarAccessKey').value.trim();if(!k){$('#calendarStatus').textContent='Paste the access key from your private setup.';return}sessionStorage.setItem(calKeyName,k);$('#calendarAccessKey').value='';$('#calendarStatus').textContent='Access key saved for this browser session. Load calendars to test the connection.'});
+$('#clearCalendarKey').addEventListener('click',()=>{sessionStorage.removeItem(calKeyName);$('#calendarSelect').innerHTML='<option value="">Connect and load calendars first</option>';$('#calendarEvents').innerHTML='<div class="empty">Disconnected.</div>';$('#calendarStatus').textContent='Disconnected on this device.'});
+$('#loadCalendars').addEventListener('click',async()=>{try{if(!calendarKey())throw new Error('Save your access key first.');$('#calendarStatus').textContent='Connecting securely…';let data=await calRequest('icloud-calendars');let sel=$('#calendarSelect');sel.innerHTML='';data.calendars.forEach(c=>{let o=document.createElement('option');o.value=c.url;o.textContent=c.name;sel.append(o)});$('#calendarStatus').textContent=data.calendars.length+' calendar(s) found.';if(!data.calendars.length)sel.innerHTML='<option value="">No calendars found</option>'}catch(e){$('#calendarStatus').textContent=e.message}});
+const isoDay=(d)=>{let x=new Date(d);return x.toLocaleDateString('en-CA')};
+let nowCal=new Date();let laterCal=new Date();laterCal.setDate(laterCal.getDate()+14);
+$('#calendarStart').value=isoDay(nowCal);$('#calendarEnd').value=isoDay(laterCal);
+function unfoldICS(s){return s.replace(/\r?\n[ \t]/g,'')}
+function parseICS(raw){
+ const lines=unfoldICS(raw).split(/\r?\n/);let events=[],cur=null;
+ for(let line of lines){if(line==='BEGIN:VEVENT'){cur={};continue}if(line==='END:VEVENT'){if(cur)events.push(cur);cur=null;continue}if(!cur)continue;let i=line.indexOf(':');if(i<0)continue;let key=line.slice(0,i).split(';')[0],val=line.slice(i+1);if(['SUMMARY','DTSTART','DTEND','LOCATION','DESCRIPTION'].includes(key))cur[key]=val}
+ return events;
+}
+function icsDate(v){if(!v)return null;let m=v.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})Z?)?$/);if(!m)return v;return new Date(Date.UTC(+m[1],+m[2]-1,+m[3],+(m[4]||0),+(m[5]||0),+(m[6]||0)))}
+$('#loadEvents').addEventListener('click',async()=>{try{let url=$('#calendarSelect').value;if(!url)throw new Error('Choose a calendar first.');let start=new Date($('#calendarStart').value+'T00:00:00').toISOString(),end=new Date($('#calendarEnd').value+'T23:59:59').toISOString();let data=await calRequest('icloud-events?calendarUrl='+encodeURIComponent(url)+'&start='+encodeURIComponent(start)+'&end='+encodeURIComponent(end));let box=$('#calendarEvents');box.innerHTML='';let parsed=data.events.flatMap(o=>parseICS(o.data).map(e=>({...e,url:o.url}))).sort((a,b)=>(icsDate(a.DTSTART)||0)-(icsDate(b.DTSTART)||0));if(!parsed.length){box.innerHTML='<div class="empty">No events found in that date range.</div>';return}parsed.forEach(e=>{let row=document.createElement('div');row.className='calendar-event';let title=document.createElement('strong');title.textContent=e.SUMMARY||'Untitled event';let small=document.createElement('small');let dt=icsDate(e.DTSTART);small.textContent=dt?dt.toLocaleString(undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'Date unavailable';row.append(title,small);box.append(row)})}catch(e){$('#calendarEvents').textContent=e.message}});
+$('#createCalendarEvent').addEventListener('click',async()=>{try{let calendarUrl=$('#calendarSelect').value,title=$('#newEventTitle').value.trim(),start=$('#newEventStart').value,end=$('#newEventEnd').value;if(!calendarUrl||!title||!start||!end)throw new Error('Choose a calendar and enter an event title, start, and end.');let data=await calRequest('icloud-create-event',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({calendarUrl,title,start:new Date(start).toISOString(),end:new Date(end).toISOString()})});$('#createEventStatus').textContent=data.success?'Added to Apple Calendar. Refresh events to see it.':'Event could not be added.';$('#newEventTitle').value=''}catch(e){$('#createEventStatus').textContent=e.message}});
+
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+</script>
+</body></html>
