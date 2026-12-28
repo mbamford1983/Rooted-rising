@@ -34,11 +34,8 @@ function json(data, status = 200) {
 
 }
 
-function authorized(req, env) {
-
-  const expected = env.APP_ACCESS_KEY || "";
-
-  const supplied = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+  const expected = (env.APP_ACCESS_KEY || "").trim();
+  const supplied = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "").trim();
 
   if (!expected || !supplied || expected.length !== supplied.length) return false;
 
