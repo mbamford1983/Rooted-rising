@@ -1,8 +1,0 @@
-{
-  "name": "rooted-rising-calendar-worker",
-  "private": true,
-  "type": "module",
-  "scripts": { "deploy": "wrangler deploy" },
-  "dependencies": { "tsdav": "^2.5.3" },
-  "devDependencies": { "wrangler": "^4.0.0" }
-}
