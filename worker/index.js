@@ -1,4 +1,3 @@
-
 import { createDAVClient, createCalendarObject } from "tsdav";
 
 const cors = {
@@ -19,23 +18,15 @@ function json(data, status = 200) {
   });
 }
 
-function authorized(req, env) {
+function authorizationProblem(req, env) {
   const expected = (env.APP_ACCESS_KEY || "").trim();
-  const supplied = (req.headers.get("authorization") || "")
-    .replace(/^Bearer\s+/i, "")
-    .trim();
+  const header = req.headers.get("authorization") || "";
+  const supplied = header.replace(/^Bearer\s+/i, "").trim();
 
-  if (!expected || !supplied || expected.length !== supplied.length) {
-    return false;
-  }
-
-  let diff = 0;
-
-  for (let i = 0; i < expected.length; i++) {
-    diff |= expected.charCodeAt(i) ^ supplied.charCodeAt(i);
-  }
-
-  return diff === 0;
+  if (!expected) return "The Worker has no APP_ACCESS_KEY secret configured.";
+  if (!header || !supplied) return "The request reached Cloudflare without an Authorization key.";
+  if (expected !== supplied) return "Cloudflare received an Authorization key, but it does not match APP_ACCESS_KEY.";
+  return null;
 }
 
 async function icloud(env) {
@@ -107,11 +98,10 @@ export default {
     }
 
     const url = new URL(request.url);
+    const authProblem = authorizationProblem(request, env);
 
-    if (!authorized(request, env)) {
-      return json({
-        error: "Enter your Rooted & Rising access key in Calendar settings."
-      }, 401);
+    if (authProblem) {
+      return json({ error: authProblem }, 401);
     }
 
     try {
