@@ -1,4 +1,4 @@
-name = "rooted-rising-calendar"
+name = "rooted-rising"
 main = "worker/index.js"
 compatibility_date = "2026-12-27"
 compatibility_flags = ["nodejs_compat"]
