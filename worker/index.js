@@ -1,5 +1,3 @@
-
-
 import { createDAVClient, createCalendarObject } from "tsdav";
 
 const cors = {
